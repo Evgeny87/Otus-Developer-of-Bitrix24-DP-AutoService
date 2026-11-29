@@ -1,0 +1,181 @@
+.otus-garage-container {
+    padding: 15px 0;
+}
+
+.otus-garage-topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.otus-garage-topbar-btn {
+    flex-shrink: 0;
+}
+
+.otus-garage-topbar-filter {
+    flex: 1 1 auto;
+    min-width: 260px;
+}
+
+.otus-garage-plate {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #b0bec5;
+    border-radius: 4px;
+    background: #fafafa;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #263238;
+}
+
+.otus-garage-color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.otus-garage-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.otus-garage-badge--free {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.otus-garage-badge--repair {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.otus-garage-badge--repair:hover {
+    background: #ffe0b2;
+    color: #e65100;
+}
+
+.otus-garage-popup-body {
+    padding: 16px 20px;
+}
+
+.otus-garage-form-row {
+    margin-bottom: 12px;
+}
+
+.otus-garage-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.otus-garage-input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #c6cdd3;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.otus-garage-input:focus {
+    outline: none;
+    border-color: #2fc6f6;
+}
+
+.otus-garage-car-link {
+    font-weight: 600;
+    color: #2066b0;
+    text-decoration: none;
+}
+.otus-garage-car-link:hover {
+    color: #0b4f94;
+    text-decoration: underline;
+}
+.otus-garage-popup-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #333;
+}
+.otus-garage-history-box {
+    padding: 16px 20px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+.otus-garage-view-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #525c69;
+    margin-bottom: 10px;
+}
+.otus-garage-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+    padding: 12px 14px;
+    background: #f8fafb;
+    border: 1px solid #e5e8eb;
+    border-radius: 6px;
+}
+.otus-garage-spec-item {
+    font-size: 13px;
+    line-height: 1.5;
+}
+.otus-garage-spec-label {
+    color: #6a737d;
+}
+.otus-garage-spec-value {
+    font-weight: 500;
+    color: #263238;
+}
+.otus-garage-history-empty {
+    padding: 20px;
+    text-align: center;
+    color: #6a737d;
+    font-size: 14px;
+    background: #fafbfc;
+    border: 1px dashed #d5dce2;
+    border-radius: 6px;
+}
+.otus-garage-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.otus-garage-history-table th,
+.otus-garage-history-table td {
+    border-bottom: 1px solid #e5e8eb;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+.otus-garage-history-table th {
+    background: #f8fafb;
+    color: #525c69;
+    font-weight: 600;
+}
+.otus-garage-products-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12px;
+    color: #333;
+}
+.otus-garage-products-list li {
+    margin-bottom: 2px;
+}

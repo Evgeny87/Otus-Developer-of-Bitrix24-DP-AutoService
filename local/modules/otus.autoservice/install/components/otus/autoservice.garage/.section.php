@@ -1,0 +1,3 @@
+<?
+$sSectionName="autoservice.garage";
+?>
