@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Техническая документация — Дипломный проект «Автосервис (OTUS)»</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #eff6ff;
+            --accent: #0f766e;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --code-bg: #f1f5f9;
+            --code-color: #b91c1c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 290px;
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 24px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        .sidebar-title { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+        .sidebar-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .nav-list { list-style: none; padding: 0; margin: 0; }
+        .nav-list li { margin-bottom: 6px; }
+        .nav-list a {
+            display: block;
+            padding: 8px 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13.5px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-list a:hover { background: #1e293b; color: #ffffff; }
+        .btn-print {
+            display: block;
+            width: 100%;
+            margin-top: 22px;
+            padding: 10px 14px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-print:hover { background: #1d4ed8; }
+        .main { margin-left: 290px; flex: 1; padding: 32px 44px; max-width: 1180px; }
+        .doc-header, section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .doc-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        h1 { margin: 0 0 8px 0; font-size: 26px; color: #0f172a; }
+        .lead { margin: 0; color: var(--muted); font-size: 15px; }
+        h2 {
+            margin: 0 0 16px 0;
+            font-size: 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        h3 { margin: 22px 0 10px 0; font-size: 16px; color: #0f172a; }
+        p { margin: 0 0 12px 0; }
+        ul, ol { margin: 0 0 14px 0; padding-left: 22px; }
+        li { margin-bottom: 6px; }
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 13px;
+            background: var(--code-bg);
+            color: var(--code-color);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .callout {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+        .callout-title { font-weight: 700; color: #15803d; margin-bottom: 6px; font-size: 14.5px; }
+        .callout-warn {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+        .callout-warn .callout-title { color: #b45309; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+        tr:nth-child(even) td { background: #fafafa; }
+        figure {
+            margin: 20px 0;
+            padding: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        figure img { display: block; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #cbd5e1; }
+        figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .pill-blue { background: #dbeafe; color: #1e40af; }
+        .pill-green { background: #dcfce7; color: #166534; }
+        .pill-amber { background: #fef3c7; color: #92400e; }
+        .pill-red { background: #fee2e2; color: #991b1b; }
+        @media (max-width: 960px) {
+            .sidebar { position: static; width: 100%; }
+            .layout { flex-direction: column; }
+            .main { margin-left: 0; padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        @page { size: A4 portrait; margin: 14mm 15mm; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .sidebar { display: none !important; }
+            .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            body { background: #ffffff !important; font-size: 11.5pt; }
+            .doc-header {
+                min-height: 255mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                border: 2px solid #1e40af;
+                box-shadow: none;
+                break-after: page;
+                page-break-after: always;
+            }
+            section { border: 1px solid #cbd5e1; box-shadow: none; break-before: page; page-break-before: always; }
+            figure, tr { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">otus.autoservice</div>
+        <div class="sidebar-sub">Техническая документация · Битрикс24 D7</div>
+        <ul class="nav-list">
+            <li><a href="#sec-quickstart">0. Быстрая проверка за 3 минуты</a></li>
+            <li><a href="#sec-arch">1. Архитектура и состав модуля D7</a></li>
+            <li><a href="#sec-org-roles">2. Оргструктура и ролевая модель</a></li>
+            <li><a href="#sec-crm-funnel">3. Воронка «Сервисное обслуживание»</a></li>
+            <li><a href="#sec-garage">4. Подсистема «Гараж», ORM и валидация</a></li>
+            <li><a href="#sec-duplicate">5. Защита от дублей заказ-нарядов</a></li>
+            <li><a href="#sec-rest">6. Кастомный REST API (7 методов)</a></li>
+            <li><a href="#sec-stock-bp">7. Склад (random.org) и БП закупок</a></li>
+            <li><a href="#sec-deploy">8. Развёртывание, логи и качество кода</a></li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <header class="doc-header">
+            <span class="doc-badge">Техническая документация для проверяющего</span>
+            <h1>Автоматизация сервисного центра на платформе «1С-Битрикс24»</h1>
+            <p class="lead">
+                Модульная архитектура D7 (<code>otus.autoservice</code>): CRM-воронка заказ-нарядов, ORM-сущность «Гараж»,
+                серверная валидация, защита от дублей, REST API (7 методов), агент синхронизации склада и БП на кастомных активити.
+            </p>
+        </header>
+
+        <section id="sec-quickstart">
+            <h2>0. Чек-лист быстрой проверки для разработчика</h2>
+            <p>
+                Все компоненты проекта уже установлены, настроены и наполнены тестовыми данными. Для быстрой верификации
+                всех узлов системы достаточно пройти 5 контрольных точек:
+            </p>
+            <div class="callout">
+                <div class="callout-title">Единый пульт проекта и учётные данные</div>
+                <ul>
+                    <li><strong>Обзорная страница проекта с прямыми ссылками на исходники:</strong> <code>/otus/diplom/index.php</code></li>
+                    <li><strong>Пульт развёртывания с живыми индикаторами:</strong> <code>/local/tools/diplom_init/index.php</code></li>
+                    <li><strong>Файл со всеми логинами и паролями ролей:</strong> <code>/local/tools/credentials.txt</code> (проверяющий администратор: <code>bitrix24@otus.ru</code>)</li>
+                </ul>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">№</th>
+                        <th style="width: 210px;">Узел проверки</th>
+                        <th>Куда зайти и что нажать</th>
+                        <th>Ожидаемый результат</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>Воронка CRM и ролевая изоляция</td>
+                        <td>Открыть <code>/crm/deal/category/1/</code> под Директором, затем проверить под Механиком (<code>mechanic1_otus</code>) и Закупщиком (<code>purchaser1_otus</code>).</td>
+                        <td>Механик видит только свои заказы (кнопка <code>+ Создать</code> заблокирована); у Закупщика скрыт раздел «Сделки», открыт только смарт-процесс закупок.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>Вкладка «Гараж» и история авто</td>
+                        <td>Открыть карточку контакта <code>/crm/contact/details/1/</code> (Владислав Михайлов) → вкладка <strong>«Гараж»</strong> → кликнуть по строке <code>Toyota Land Cruiser 300</code>.</td>
+                        <td>Загружается <code>bitrix:main.ui.grid</code> с HEX-цветами и статусом <code>В ремонте</code>; в попапе открывается история заказ-нарядов.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>Защита от дублей заказ-нарядов</td>
+                        <td>Попытаться создать новую сделку в воронке «Сервисное обслуживание» и выбрать авто <code>К404КК116</code> (уже в работе по сделке <code>#56</code>).</td>
+                        <td>Сохранение блокируется; выводится ошибка с номером и названием незакрытого заказ-наряда.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>REST API (<code>otus.autoservice</code>)</td>
+                        <td>Открыть DevOps → Входящие вебхуки → выбрать любой из 7 вебхуков <code>[OTUS Автосервис] 1..7</code> и нажать <strong>«Выполнить»</strong>.</td>
+                        <td>Возвращается валидный JSON; вызов записывается в <code>/local/logs/otus_autoservice_operations.log</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td>Склад (<code>random.org</code>) и БП закупок</td>
+                        <td>Запустить <code>/local/tools/diplom_init/sync_stock_manual.php</code> под админом; затем создать ручную заявку на 2–3 запчасти в смарт-процессе закупок.</td>
+                        <td>При остатке <code>0</code> автозакупка пополняет склад до <code>10 шт.</code>; ручная заявка требует причину при отклонении (<code>CommentRequired = 'YR'</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="sec-arch">
+            <h2>1. Архитектура и состав устанавливаемого модуля D7 (<code>otus.autoservice</code>)</h2>
+            <p>
+                Вся бизнес-логика проекта инкапсулирована в самостоятельный устанавливаемый модуль
+                <code>/local/modules/otus.autoservice/</code>, спроектированный на современном ядре <strong>Bitrix Framework D7</strong>.
+                Инсталлятор (<code>install/index.php</code>) поддерживает штатную установку и двухшаговое удаление
+                (<code>unstep1.php</code> / <code>unstep2.php</code>) с возможностью сохранения пользовательских таблиц БД и справочников.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Подсистема</th>
+                        <th>Путь в модуле / системе</th>
+                        <th>Назначение и ключевые классы</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ядро и конфигурация</td>
+                        <td><code>/local/modules/otus.autoservice/</code></td>
+                        <td><code>install/index.php</code>, <code>include.php</code> (PSR-4 автозагрузка), <code>.settings.php</code> (маршрутизация AJAX), <code>options.php</code>, <code>lang/ru/</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Слой данных (ORM) и валидация</td>
+                        <td><code>lib/Model/</code>, <code>lib/Validation/</code></td>
+                        <td><code>CarTable</code> (таблица <code>b_otus_autoservice_car</code>), <code>CarValidator</code> (серверные проверки на <code>OnBeforeAdd</code> / <code>OnBeforeUpdate</code>).</td>
+                    </tr>
+                    <tr>
+                        <td>Пользовательское поле и события CRM</td>
+                        <td><code>lib/UserField/</code>, <code>lib/Event/</code></td>
+                        <td><code>CarUserFieldType</code> (тип <code>otus_garage_car</code>, поле <code>UF_CRM_OTUS_CAR_ID</code>), <code>DealDuplicateGuard</code>, <code>ContactGarageTabHandler</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>UI-компонент и AJAX D7</td>
+                        <td><code>lib/Controller/</code>, <code>/local/components/otus/autoservice.garage/</code></td>
+                        <td><code>GarageController</code> (<code>BX.ajax.runAction</code>), <code>OtusAutoserviceGarageComponent</code> на базе штатного грида <code>bitrix:main.ui.grid</code>.</td>
+                    </tr>
+                    <tr>
+                        <td>Внешний REST API</td>
+                        <td><code>lib/Rest/GarageRestService.php</code></td>
+                        <td>Регистрация скоупа <code>otus.autoservice</code> и 7 методов (<code>car.add</code>, <code>car.get</code>, <code>car.list</code>, <code>car.update</code>, <code>car.delete</code>, <code>car.deals</code>, <code>dictionaries.get</code>).</td>
+                    </tr>
+                    <tr>
+                        <td>Складской учёт и агент</td>
+                        <td><code>lib/Integration/</code>, <code>lib/Agent/</code></td>
+                        <td><code>StockSyncService</code> (интеграция с <code>random.org</code> и автопополнение до <code>10 шт.</code>), <code>StockSyncAgent::run()</code> (ежесуточный агент).</td>
+                    </tr>
+                    <tr>
+                        <td>Кастомные активити БП</td>
+                        <td><code>/local/activities/</code></td>
+                        <td><code>OtusResolvePurchaserActivity</code> (подбор закупщика по оргструктуре), <code>OtusApprovePurchaseActivity</code> (согласование и пополнение склада).</td>
+                    </tr>
+                    <tr>
+                        <td>Журналирование (PSR-3)</td>
+                        <td><code>lib/Debug/</code>, <code>/local/logs/</code></td>
+                        <td><code>ModuleLogger</code>, <code>EventJournal</code> — раздельные JSON-логи операций (<code>otus_autoservice_operations.log</code>) и исключений (<code>otus_autoservice_exceptions.log</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="sec-org-roles">
+            <h2>2. Организационная структура и ролевая матрица доступа CRM</h2>
+            <p>
+                Скриптами <code>init_crm.php</code> и <code>init_crm_permissions.php</code> программно развёрнута иерархическая
+                структура подразделений автосервиса (головной узел <strong>«Автосервис»</strong> под руководством директора
+                <code>Сергей Директоров</code> и 4 функциональных отдела: <strong>Ремзона</strong>, <strong>Отдел продаж</strong>,
+                <strong>Отдел закупок</strong>, <strong>Бухгалтерия</strong>), распределены 14 учётных записей (12 сотрудников цеха и офиса +
+                2 разработчика/проверяющих) и настроена матрица прав доступа CRM.
+            </p>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/00_all_org_01_tree.png" alt="Визуальная структура компании">
+                    <figcaption><strong>Рис. 1.</strong> Визуальная оргструктура подразделений портала: «Автосервис» и 4 профильных отдела с назначенными руководителями.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/00_all_org_02_employees.png" alt="Таблица сотрудников портала">
+                    <figcaption><strong>Рис. 2.</strong> Штат сотрудников портала (14 учётных записей) с привязкой к отделам, должностям и логинам.</figcaption>
+                </figure>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Роль / Подразделение</th>
+                        <th>Учётные записи</th>
+                        <th>Сделки (Заказ-наряды)</th>
+                        <th>Контакты и «Гараж»</th>
+                        <th>Смарт-процесс «Заявки на закупку»</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Директор</strong><br><span class="pill pill-blue">Руководство</span></td>
+                        <td><code>director_otus</code><br>(Директоров Сергей)</td>
+                        <td>Полный доступ (<code>X</code>) ко всем сделкам</td>
+                        <td>Полный доступ, вкладка «Гараж» открыта</td>
+                        <td>Полный доступ и согласование в БП</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Менеджер-приёмщик</strong><br><span class="pill pill-green">Отдел продаж</span></td>
+                        <td><code>manager1_otus</code>, <code>manager2_otus</code><br>(Менеджеров Алексей и др.)</td>
+                        <td>Чтение, создание, правка всех сделок (<code>X</code>), удаление запрещено</td>
+                        <td>Полный доступ ко всей клиентской базе и «Гаражу»</td>
+                        <td>Создание ручных заявок на закупку</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Механик</strong><br><span class="pill pill-amber">Ремзона</span></td>
+                        <td><code>mechanic1_otus</code> — <code>mechanic5_otus</code><br>(Механиков Иван и др.)</td>
+                        <td>Только свои сделки (<code>A</code>); кнопка <code>+ Создать</code> заблокирована</td>
+                        <td>Видит только контакты своих сделок; «Гараж» закрыт</td>
+                        <td>Создание ручных заявок на закупку</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закупщик</strong><br><span class="pill pill-blue">Отдел закупок</span></td>
+                        <td><code>purchaser_head_otus</code>, <code>purchaser1_otus</code>, <code>purchaser2_otus</code></td>
+                        <td><span class="pill pill-red">Раздел «Сделки» скрыт</span></td>
+                        <td>Полная изоляция от базы клиентов (<code>A</code>)</td>
+                        <td>Полный доступ (<code>X</code>) и обработка заданий БП</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Бухгалтер</strong><br><span class="pill pill-green">Бухгалтерия</span></td>
+                        <td><code>accountant_otus</code><br>(Бухгалтерова Ольга)</td>
+                        <td>Только чтение всех сделок и сумм (<code>D</code>), <code>+ Создать</code> заблокирована</td>
+                        <td>Просмотр контрагентов для сверки</td>
+                        <td>Только чтение всех заявок и сумм (<code>D</code>)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/02_mechanic_deals.png" alt="Права Механика в CRM">
+                    <figcaption><strong>Рис. 3.</strong> Канбан под Механиком (<code>Иван Механиков</code>): видны строго 2 назначенные на него сделки, кнопка <code>+ Создать</code> заблокирована.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/03_purchaser_purchases.png" alt="Права Закупщика в CRM">
+                    <figcaption><strong>Рис. 4.</strong> Рабочее пространство Закупщика (<code>Дмитрий Закупщиков</code>): пункт «Сделки» полностью скрыт из меню CRM, доступен только смарт-процесс закупок.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="sec-crm-funnel">
+            <h2>3. Воронка CRM «Сервисное обслуживание» и кастомные карточки</h2>
+            <p>
+                Для учёта заказ-нарядов создано отдельное направление сделок <strong>«Сервисное обслуживание»</strong>
+                (<code>service_deal_category_id</code>). Жизненный цикл ремонта состоит из 5 рабочих стадий
+                (<strong>Приемка → Диагностика → Ожидание запчастей → Ремонт → Проверка</strong>) и финальной стадии
+                <strong>Завершено</strong>.
+            </p>
+            <p>
+                Карточки на канбан-доске настроены таким образом, чтобы руководитель и приёмщики видели ключевую сводку без
+                проваливания внутрь сделки: привязанный автомобиль из справочника «Гараж» (марка, модель, госномер, год выпуска),
+                владельца и ФИО ответственного механика.
+            </p>
+            <figure>
+                <img src="img/04_director_funnel.png" alt="Воронка Сервисное обслуживание под Директором">
+                <figcaption><strong>Рис. 5.</strong> Канбан-доска воронки «Сервисное обслуживание» под Директором (<code>Сергей Директоров</code>): отображаются все 6 стадий, привязанные автомобили и ответственные механики.</figcaption>
+            </figure>
+        </section>
+
+        <section id="sec-garage">
+            <h2>4. Подсистема «Гараж клиента» (ORM, справочники, валидация и AJAX D7)</h2>
+            <h3>4.1. Модель данных (<code>CarTable</code>) и инфоблоки-справочники</h3>
+            <ul>
+                <li><strong>Физическая таблица БД <code>b_otus_autoservice_car</code>:</strong> описана в ORM-классе <code>\Otus\Autoservice\Model\CarTable</code>. Содержит поля <code>ID</code>, <code>CONTACT_ID</code> (привязка к контакту CRM), <code>BRAND_ID</code>, <code>MODEL_ID</code>, <code>COLOR_ID</code>, <code>YEAR</code>, <code>LICENSE_PLATE</code>, <code>MILEAGE</code>, <code>VIN</code>, а также <code>Reference</code>-связи для выборки названий и HEX-кодов цвета за один ORM-запрос.</li>
+                <li><strong>Связанные справочники (тип инфоблоков <code>otus_autoservice_dicts</code>):</strong> три инфоблока — «Марки автомобилей», «Модели автомобилей» (со свойством привязки к марке <code>BRAND</code> для каскадной фильтрации) и «Цвета кузова» (со свойством <code>HEX_CODE</code> для рендеринга цветного индикатора в гриде).</li>
+                <li><strong>Серверная валидация (<code>CarValidator</code>):</strong> подключена на уровне ORM-событий <code>OnBeforeAdd</code> и <code>OnBeforeUpdate</code>. Нормализует госномер и VIN к верхнему регистру, проверяет соответствие модели выбранной марке, контролирует формат российского госномера и 17-значного VIN (с исключением запрещённых символов <code>I, O, Q</code>), проверяет уникальность номера и VIN в таблице и запрещает уменьшение пробега при редактировании.</li>
+            </ul>
+
+            <h3>4.2. Ленивая вкладка «Гараж» и модальное окно истории обращений</h3>
+            <p>
+                Обработчик события <code>ContactGarageTabHandler</code> (подписка на <code>crm</code> / <code>onEntityDetailsTabsInitialized</code>)
+                проверяет права текущей роли и встраивает в карточку контакта вкладку <strong>«Гараж»</strong>. При переключении на вкладку
+                через <code>lazyload.ajax.php</code> подгружается D7-компонент <code>otus:autoservice.garage</code> на базе штатного
+                грида <code>bitrix:main.ui.grid</code>. Клиентский контроллер <code>BX.Otus.Autoservice.Garage</code> взаимодействует с
+                D7 AJAX-контроллером <code>GarageController</code> (методы <code>getContactGarage</code>, <code>saveCar</code>, <code>deleteCar</code>, <code>getCarDeals</code>).
+            </p>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/01_manager_garage_tab.png" alt="Вкладка Гараж в карточке контакта">
+                    <figcaption><strong>Рис. 6.</strong> Вкладка «Гараж» в карточке контакта (<code>Владислав Михайлов</code>): грид со всеми 6 атрибутами авто, HEX-цветами и кнопкой добавления.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/01_manager_car_history.png" alt="Модальное окно истории заказ-нарядов">
+                    <figcaption><strong>Рис. 7.</strong> Всплывающее окно <code>BX.PopupWindow</code> (данные из <code>GarageController::getCarDealsAction</code>): технические характеристики авто, статус <code>В ремонте</code> и хронология заказ-нарядов.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="sec-duplicate">
+            <h2>5. Пользовательское поле сделки и защита от дублей заказ-нарядов</h2>
+            <p>
+                Связь сделки CRM с автомобилем клиента реализована через кастомный тип пользовательского поля
+                <code>otus_garage_car</code> (класс <code>CarUserFieldType</code>, код поля <code>UF_CRM_OTUS_CAR_ID</code>).
+                Для исключения параллельного открытия двух активных ремонтов на один и тот же автомобиль в системе работает
+                двойной барьер:
+            </p>
+            <ul>
+                <li><strong>Валидация поля и перехватчик событий <code>DealDuplicateGuard</code>:</strong> подписка на <code>OnBeforeCrmDealAdd</code> и <code>OnBeforeCrmDealUpdate</code> в воронке «Сервисное обслуживание» проверяет обязательность выбора авто (настраивается в <code>options.php</code>) и ищет незакрытые сделки (<code>STAGE_SEMANTIC_ID = 'P'</code>) по выбранному <code>UF_CRM_OTUS_CAR_ID</code>.</li>
+                <li><strong>Блокировка сохранения и уведомление:</strong> при обнаружении активного заказ-наряда сохранение отменяется с выводом информативного сообщения (номер и название открытой сделки), а ответственному сотруднику отправляется системное уведомление через модуль <code>im</code>.</li>
+            </ul>
+            <figure>
+                <img src="img/01_manager_duplicate_error.png" alt="Блокировка дублирующего заказ-наряда">
+                <figcaption><strong>Рис. 8.</strong> Срабатывание <code>DealDuplicateGuard</code> при попытке оформить вторую сделку на <code>Toyota Land Cruiser 300 (К404КК116)</code>, уже находящийся в работе по заказ-наряду <code>#56</code>.</figcaption>
+            </figure>
+        </section>
+
+        <section id="sec-rest">
+            <h2>6. Кастомный REST API (<code>otus.autoservice</code> — 7 методов)</h2>
+            <p>
+                Класс <code>\Otus\Autoservice\Rest\GarageRestService</code> регистрирует собственный скоуп прав
+                <code>otus.autoservice</code> и 7 методов внешнего API. Скрипт <code>init_rest_webhooks.php</code> автоматически
+                создаёт в DevOps 7 входящих вебхуков с принципом минимальных привилегий (выдан только скоуп <code>otus.autoservice</code>,
+                без доступа к остальным методам CRM):
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метод REST API</th>
+                        <th>Операция</th>
+                        <th>Ключевые параметры и серверная логика</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>otus.autoservice.car.add</code></td>
+                        <td>Создание авто</td>
+                        <td><code>CONTACT_ID</code>, <code>BRAND_ID</code>, <code>MODEL_ID</code>, <code>COLOR_ID</code>, <code>YEAR</code>, <code>LICENSE_PLATE</code>, <code>MILEAGE</code>, <code>VIN</code>. Запускает полную проверку <code>CarValidator</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.car.get</code></td>
+                        <td>Получение карточки</td>
+                        <td><code>ID</code> — возвращает все поля автомобиля, включая текстовые названия марки, модели, цвета, HEX-код и ФИО владельца.</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.car.list</code></td>
+                        <td>Список с фильтрацией</td>
+                        <td><code>FILTER</code> (по <code>CONTACT_ID</code>, <code>LICENSE_PLATE</code>, <code>VIN</code>, <code>BRAND_ID</code>), <code>ORDER</code>, постраничная навигация.</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.car.update</code></td>
+                        <td>Обновление данных</td>
+                        <td><code>ID</code> и изменяемые поля (например, актуальный пробег <code>MILEAGE</code> с защитой от скручивания).</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.car.delete</code></td>
+                        <td>Удаление записи</td>
+                        <td><code>ID</code> — запрещает удаление автомобиля, если по нему есть активные (незакрытые) заказ-наряды.</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.car.deals</code></td>
+                        <td>История ремонтов</td>
+                        <td><code>CAR_ID</code> — возвращает флаг <code>HAS_ACTIVE_DEAL</code> и массив всех заказ-нарядов со стадиями, суммами и позициями товаров.</td>
+                    </tr>
+                    <tr>
+                        <td><code>otus.autoservice.dictionaries.get</code></td>
+                        <td>Справочники НСИ</td>
+                        <td>Опциональный <code>BRAND_ID</code> — выгружает справочники <code>BRANDS</code>, <code>MODELS</code> и <code>COLORS</code> (с <code>HEX_CODE</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/00_all_rest_01_webhooks.png" alt="Список 7 входящих вебхуков в DevOps">
+                    <figcaption><strong>Рис. 9.</strong> Входящие вебхуки в разделе DevOps (<code>[OTUS Автосервис] 1..7</code>) со скоупом <code>Автосервис (OTUS): управление гаражом и заказ-нарядами</code>.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/00_all_rest_02_car_list_json.png" alt="JSON-ответ метода REST API">
+                    <figcaption><strong>Рис. 10.</strong> Результат выполнения REST-запроса: валидный JSON-ответ с данными автомобиля и декодированный массив.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section id="sec-stock-bp">
+            <h2>7. Складской учёт (<code>random.org</code>), автозакупка и БП согласования</h2>
+            <h3>7.1. Потоковая синхронизация остатков и автозакупка при <code>0</code></h3>
+            <p>
+                Сервис <code>\Otus\Autoservice\Integration\StockSyncService</code> опрашивает внешнее API
+                <code>random.org</code> (<code>min=0&amp;max=10</code>) с использованием <code>Bitrix\Main\Web\HttpClient</code>,
+                защитой от сетевых таймаутов и пакетной обработкой с курсором восстановления (<code>sync_stock_cursor</code>).
+                Синхронизация запускается автоматически раз в сутки агентом <code>StockSyncAgent::run()</code> (в <code>07:00</code>)
+                либо принудительно через сервисный пульт <code>/local/tools/diplom_init/sync_stock_manual.php</code>.
+            </p>
+            <p>
+                Если внешний сервис возвращает остаток <code>0</code> по какой-либо запчасти, система автоматически создаёт и
+                проводит заявку в смарт-процессе <strong>«Заявки на закупку»</strong> на <strong>10 единиц</strong>, сразу увеличивает
+                доступный остаток позиции в Торговом каталоге до <strong>10 шт.</strong> и рассылает системные уведомления
+                сотрудникам отдела закупок.
+            </p>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/00_all_stock_01_sync_report.png" alt="Отчёт потоковой синхронизации склада">
+                    <figcaption><strong>Рис. 11.</strong> Отчёт работы <code>StockSyncService</code>: при ответе <code>random.org = 0</code> по позиции <code>ID 222</code> остаток автоматически увеличен до <code>10 шт.</code> и проведена заявка <code>№652</code>.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/00_all_stock_04_settings.png" alt="Параметры модуля и расписание агента">
+                    <figcaption><strong>Рис. 12.</strong> Страница настроек модуля (<code>options.php</code>): параметры пакетов, URL <code>random.org</code>, курсор и время следующего запуска агента (<code>07:00</code>).</figcaption>
+                </figure>
+            </div>
+
+            <h3>7.2. Бизнес-процесс ручных заявок на закупку и кастомные активити</h3>
+            <p>
+                Для ручных заявок на закупку списка из 2–3 и более запчастей (вкладка «Товары» смарт-процесса «Заявки на закупку»)
+                развёрнут бизнес-процесс <em>«Согласование заявки на закупку запчастей (OTUS)»</em>, построенный на двух собственных
+                активити модуля в <code>/local/activities/</code>:
+            </p>
+            <ul>
+                <li><code>OtusResolvePurchaserActivity</code> — программно определяет свободного сотрудника или руководителя отдела закупок по структуре компании и передаёт ID в задание согласования.</li>
+                <li><code>OtusApprovePurchaseActivity</code> — ставит интерактивное задание закупщику (<code>CommentRequired = 'YR'</code> — обязательное указание причины при нажатии «Отклонить»). При утверждении заявки автоматически увеличивает складские остатки по всем товарным позициям заявки, переводит элемент в стадию <strong>«Выполнено»</strong> и уведомляет инициатора.</li>
+            </ul>
+
+            <div class="grid-2">
+                <figure>
+                    <img src="img/03_purchaser_bp_02_reject_required.png" alt="Проверка обязательности причины отказа">
+                    <figcaption><strong>Рис. 13.</strong> Задание БП под Закупщиком (<code>Дмитрий Закупщиков</code>): при попытке отклонить заявку <code>#669</code> без комментария система блокирует действие требованием заполнить причину отказа.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/03_purchaser_bp_03_result_list.png" alt="Итоговый список заявок на закупку">
+                    <figcaption><strong>Рис. 14.</strong> Реестр смарт-процесса «Заявки на закупку»: видны утверждённая ручная заявка <code>#669</code> (<code>Выполнено</code>), отклонённая <code>#668</code> (<code>Отклонено</code> с причиной) и автозакупки.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="sec-deploy">
+            <h2>8. Развёртывание с нуля, PSR-3 логирование и качество кода</h2>
+            <div class="callout-warn">
+                <div class="callout-title">Порядок чистого развёртывания на новом портале Битрикс24</div>
+                <ol style="margin-bottom: 0;">
+                    <li>Скопировать директории <code>/local/modules/otus.autoservice/</code>, <code>/local/tools/diplom_init/</code> и <code>/otus/diplom/</code>.</li>
+                    <li>Запустить <code>/local/tools/diplom_init/start.php</code> (создание оргструктуры, ролей, воронки CRM, смарт-процесса и каталога запчастей).</li>
+                    <li>Установить модуль <code>otus.autoservice</code> в админке: <strong>Настройки → Настройки продукта → Модули</strong>.</li>
+                    <li>Запустить <code>/local/tools/diplom_init/finish.php</code> (сборка шаблона БП, наполнение справочников «Гаража» и генерация 7 входящих вебхуков в DevOps).</li>
+                </ol>
+            </div>
+            <h3>Сквозное PSR-3 логирование (<code>/local/logs/</code>)</h3>
+            <p>
+                Все вызовы REST API, срабатывания валидатора, перехваты дублей сделок и итерации синхронизации склада пишутся
+                классом <code>\Otus\Autoservice\Debug\ModuleLogger</code> в два изолированных журнала:
+                <code>/local/logs/otus_autoservice_operations.log</code> (операционный аудит) и
+                <code>/local/logs/otus_autoservice_exceptions.log</code> (сетевые таймауты и исключения с контекстом <code>productId</code>/<code>xmlId</code> без прерывания работы фоновых агентов).
+            </p>
+            <div class="grid-2">
+                <figure>
+                    <img src="img/00_all_rest_03_crud_log.png" alt="Операционный PSR-3 лог модуля">
+                    <figcaption><strong>Рис. 15.</strong> Операционный журнал <code>otus_autoservice_operations.log</code> с JSON-трассировкой вызовов REST API и сервисов модуля.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/00_all_exceptions_log.png" alt="Журнал перехвата исключений">
+                    <figcaption><strong>Рис. 16.</strong> Журнал исключений <code>otus_autoservice_exceptions.log</code>: перехват сетевых сбоев с сохранением стека и контекста без падения агентов.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

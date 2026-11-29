@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Презентация защиты проекта — Автосервис (OTUS)</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --otus-purple: #3b28cc;
+            --otus-indigo: #1e1b4b;
+            --otus-accent: #5b21b6;
+            --otus-light: #f3f4f6;
+            --otus-card: #f8fafc;
+            --otus-text: #111827;
+            --otus-muted: #4b5563;
+            --otus-border: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px 0 64px;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1f2937;
+            color: var(--otus-text);
+            line-height: 1.35;
+        }
+        .deck {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 28px;
+        }
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            padding: 48px 64px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .slide-hero {
+            background: linear-gradient(135deg, #4328d8 0%, #261b7c 55%, #17124a 100%);
+            color: #ffffff;
+        }
+        .otus-brand {
+            position: absolute;
+            top: 32px;
+            right: 48px;
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+        .otus-brand-dark { color: var(--otus-purple); }
+        .slide-num {
+            position: absolute;
+            bottom: 22px;
+            right: 48px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #9ca3af;
+        }
+        .slide-hero .slide-num { color: rgba(255, 255, 255, 0.55); }
+        h1.hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            line-height: 1.15;
+            max-width: 960px;
+        }
+        .hero-sub {
+            font-size: 22px;
+            font-weight: 300;
+            color: #e0e7ff;
+            margin: 0 0 36px 0;
+            max-width: 860px;
+        }
+        .hero-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        h2.slide-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: #111827;
+        }
+        .slide-subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--otus-muted);
+            margin: 0 0 24px 0;
+        }
+        .plan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 720px;
+            margin: auto 0;
+        }
+        .plan-item {
+            background: #f1f5f9;
+            border-left: 6px solid var(--otus-purple);
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .card-box {
+            background: var(--otus-card);
+            border: 1px solid var(--otus-border);
+            border-radius: 12px;
+            padding: 20px 22px;
+            height: 100%;
+        }
+        .card-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 19px;
+            color: var(--otus-purple);
+        }
+        .bullet-list {
+            margin: 0;
+            padding-left: 22px;
+            font-size: 16.5px;
+            color: #1f2937;
+        }
+        .bullet-list li { margin-bottom: 10px; }
+        .shot-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .shot-box img {
+            max-width: 100%;
+            max-height: 360px;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+        .shot-cap {
+            font-size: 13px;
+            color: #4b5563;
+            margin-top: 8px;
+        }
+        .chevron-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 24px 0;
+        }
+        .chevron {
+            background: linear-gradient(90deg, #3b82f6, #4f46e5);
+            color: #fff;
+            padding: 14px 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .chevron-sub { font-size: 13px; color: #374151; margin-top: 8px; line-height: 1.35; }
+        .nav-hint {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            z-index: 100;
+        }
+        @page { size: 1280px 720px; margin: 0; }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .deck { gap: 0; }
+            .slide {
+                border-radius: 0;
+                box-shadow: none;
+                page-break-after: always;
+                break-after: page;
+            }
+            .nav-hint { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="nav-hint">Навигация: колёсико мыши или клавиши ↑ / ↓ · Сохранить в PDF: Ctrl + P (включите «Фон»)</div>
+<div class="deck">
+
+    <!-- СЛАЙД 1: ТИТУЛЬНЫЙ (OTUS) -->
+    <section class="slide slide-hero">
+        <div class="otus-brand">o<span style="opacity:.8">T</span>us</div>
+        <div style="margin: auto 0;">
+            <h1 class="hero-title">Автоматизация сервисного центра на платформе «1С-Битрикс24»</h1>
+            <p class="hero-sub">
+                Переносимый коробчатый модуль D7 (<code>otus.autoservice</code>): CRM-воронка, ORM «Гараж»,
+                REST API, агент синхронизации склада и БП на кастомных активити
+            </p>
+            <div class="hero-pill">Курс: Разработчик 1С-Битрикс · Дипломный проект</div>
+        </div>
+        <div style="font-size: 16px; color: #c7d2fe;">Санников Евгений Владимирович · 2026</div>
+        <div class="slide-num">1 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 2: О СПИКЕРЕ -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Защита проекта</h2>
+            <p class="slide-subtitle">Тема: «Автоматизация сервисного центра на базе 1С-Битрикс24 (Коробочная версия)»</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; margin: auto 0;">
+            <div style="text-align: center;">
+                <img src="img/00_all_speaker.jpg" alt="Санников Евгений Владимирович"
+                     style="width: 270px; height: 270px; object-fit: cover; border-radius: 50%; border: 6px solid #ede9fe; box-shadow: 0 10px 25px rgba(59,40,204,0.18);">
+            </div>
+            <div>
+                <h3 style="font-size: 32px; color: var(--otus-purple); margin: 0 0 12px 0;">Санников Евгений Владимирович</h3>
+                <p style="font-size: 20px; font-weight: 500; margin: 0 0 16px 0; color: #111827;">
+                    Интегратор Битрикс → Разработчик 1С-Битрикс D7
+                </p>
+                <ul class="bullet-list" style="font-size: 18px;">
+                    <li>Подтверждённая квалификация: <strong>2 сданных профильных экзамена 1С-Битрикс</strong><br>
+                        <span style="font-size: 14px; color: #4b5563;">dev.1c-bitrix.ru/learning/resume.php?ID=56873543-296717</span>
+                    </li>
+                    <li><strong>Мотивация проекта:</strong> перейти от ручной настройки портала в админке («путь интегратора») к созданию переносимого коробчатого решения кодом («путь разработчика»)</li>
+                    <li>Потренировался в проектировании полноценного D7-модуля со своей страницей настроек (<code>options.php</code>), ORM, событиями, REST API и активити БП</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-num">2 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 3: ПЛАН ЗАЩИТЫ -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">План защиты</h2>
+            <p class="slide-subtitle">Ключевые этапы демонстрации проекта</p>
+        </div>
+        <div class="plan-list">
+            <div class="plan-item">1. Цель и задачи проекта</div>
+            <div class="plan-item">2. Какие технологии использовались</div>
+            <div class="plan-item">3. Что получилось (архитектура, CRM, «Гараж», REST API, склад и БП)</div>
+            <div class="plan-item">4. Выводы и рефлексия</div>
+            <div class="plan-item">5. Вопросы и рекомендации</div>
+        </div>
+        <div class="slide-num">3 / 11</div>
+    </section>
+    <!-- СЛАЙД 4: ЦЕЛЬ И ЗАДАЧИ ПРОЕКТА -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Цель и задачи проекта</h2>
+            <p class="slide-subtitle">От ручной настройки интегратора к переносимому модулю разработчика</p>
+        </div>
+        <div style="background: #ede9fe; border-left: 6px solid var(--otus-purple); padding: 18px 24px; border-radius: 10px; font-size: 19px; font-weight: 500; margin-bottom: 18px;">
+            <strong>Цель:</strong> создать переносимое решение для автоматизации автосервиса на 1С-Битрикс24 в виде устанавливаемого D7-модуля <code>otus.autoservice</code>, разворачиваемого кодом без ручных правок в админке.
+        </div>
+        <ol class="bullet-list" style="font-size: 17.5px; margin: auto 0;">
+            <li><strong>Оргструктура и 5 ролей CRM:</strong> автоматическое создание отделов, 14 аккаунтов и матрицы прав (Директор, Менеджер, Механик, Закупщик, Бухгалтер).</li>
+            <li><strong>Воронка «Сервисное обслуживание» и подсистема «Гараж»:</strong> ORM-таблица авто, справочники марок/моделей/HEX-цветов, ленивая вкладка в контакте и защита от дублей заказ-нарядов.</li>
+            <li><strong>Внешний REST API:</strong> регистрация скоупа <code>otus.autoservice</code> и 7 методов с минимальными правами через DevOps-вебхуки.</li>
+            <li><strong>Складской учёт и БП закупок:</strong> суточный агент синхронизации с <code>random.org</code> (автозакупка 10 шт. при 0) и БП согласования на 2 кастомных PHP-активити.</li>
+        </ol>
+        <div class="slide-num">4 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 5: КАКИЕ ТЕХНОЛОГИИ ИСПОЛЬЗОВАЛИСЬ -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Какие технологии использовались</h2>
+            <p class="slide-subtitle">Нативный стек Bitrix Framework D7 вместо «костылей» и ручных настроек</p>
+        </div>
+        <div class="grid-2" style="margin: auto 0; align-items: stretch;">
+            <div class="card-box">
+                <h3>1. Ядро D7, ORM и события CRM</h3>
+                <ul class="bullet-list">
+                    <li><code>DataManager</code> (<code>CarTable</code>) + <code>CarValidator</code> на событиях <code>OnBeforeAdd</code>/<code>Update</code></li>
+                    <li>Собственный тип поля <code>otus_garage_car</code> и <code>DealDuplicateGuard</code></li>
+                    <li>Административная страница настроек модуля <code>options.php</code></li>
+                </ul>
+            </div>
+            <div class="card-box">
+                <h3>2. Современный интерфейс (UI / AJAX)</h3>
+                <ul class="bullet-list">
+                    <li>Ленивая вкладка контакта через <code>onEntityDetailsTabsInitialized</code></li>
+                    <li>Штатный грид <code>bitrix:main.ui.grid</code> с фильтрацией и HEX-метками</li>
+                    <li>D7-контроллеры <code>BX.ajax.runAction</code> и окна <code>BX.PopupWindow</code></li>
+                </ul>
+            </div>
+            <div class="card-box">
+                <h3>3. Бизнес-процессы и интеграции</h3>
+                <ul class="bullet-list">
+                    <li>Два кастомных <code>CBPActivity</code> (<code>OtusResolvePurchaser</code>, <code>OtusApprovePurchase</code>)</li>
+                    <li>Агент <code>StockSyncAgent</code> + <code>HttpClient</code> (<code>random.org</code>) с курсором</li>
+                    <li>Кастомный REST-сервис <code>GarageRestService</code> (7 методов)</li>
+                </ul>
+            </div>
+            <div class="card-box">
+                <h3>4. Надёжность и PSR-3 аудит</h3>
+                <ul class="bullet-list">
+                    <li>Двухшаговый инсталлятор/деинсталлятор модуля с сохранением БД</li>
+                    <li>Раздельные JSON-логи операций и перехваченных исключений</li>
+                    <li>Автоматические оркестраторы развёртывания <code>start.php</code> и <code>finish.php</code></li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-num">5 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 6: ЧТО ПОЛУЧИЛОСЬ — ДЕПЛОЙ И РОЛЕВАЯ ИЗОЛЯЦИЯ -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Что получилось: переносимый деплой и 5 ролей CRM</h2>
+            <p class="slide-subtitle">Развёртывание портала в 3 шага и строгая изоляция прав доступа</p>
+        </div>
+        <div class="chevron-row" style="grid-template-columns: repeat(3, 1fr); margin: 8px 0 14px;">
+            <div>
+                <div class="chevron">Шаг 1 · start.php</div>
+                <div class="chevron-sub">Создание 6 отделов, 14 аккаунтов, прав CRM, воронки и каталога запчастей</div>
+            </div>
+            <div>
+                <div class="chevron">Шаг 2 · Модуль D7</div>
+                <div class="chevron-sub">Установка <code>otus.autoservice</code> в админке: БД, ORM, события, активити и <code>options.php</code></div>
+            </div>
+            <div>
+                <div class="chevron">Шаг 3 · finish.php</div>
+                <div class="chevron-sub">Сборка шаблона БП, наполнение справочников «Гаража» и 7 вебхуков в DevOps</div>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="shot-box">
+                <img src="img/00_all_org_01_tree.png" alt="Оргструктура автосервиса" style="max-height: 280px;">
+                <div class="shot-cap">Автоматически развёрнутая структура отделов («Ремзона», «Продажи», «Закупки», «Бухгалтерия»)</div>
+            </div>
+            <div class="shot-box">
+                <img src="img/02_mechanic_deals.png" alt="Изоляция прав Механика" style="max-height: 280px;">
+                <div class="shot-cap">Ролевая изоляция: Механик видит только свои заказ-наряды (<code>+ Создать</code> заблокирована)</div>
+            </div>
+        </div>
+        <div class="slide-num">6 / 11</div>
+    </section>
+    <!-- СЛАЙД 7: ВОРОНКА CRM, ГАРАЖ И ЗАЩИТА ОТ ДУБЛЕЙ -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Что получилось: воронка CRM, «Гараж» и защита от дублей</h2>
+            <p class="slide-subtitle">Сквозной цикл ремонта: Приемка → Диагностика → Ожидание запчастей → Ремонт → Проверка → Завершено</p>
+        </div>
+        <div class="grid-3" style="margin: auto 0; align-items: stretch;">
+            <div class="shot-box">
+                <img src="img/04_director_funnel.png" alt="Канбан воронки Сервисное обслуживание" style="max-height: 290px;">
+                <div class="shot-cap"><strong>Воронка заказ-нарядов:</strong> на карточках канбана сразу видны авто из «Гаража», клиент и механик</div>
+            </div>
+            <div class="shot-box">
+                <img src="img/01_manager_garage_tab.png" alt="Вкладка Гараж в карточке контакта" style="max-height: 290px;">
+                <div class="shot-cap"><strong>Вкладка «Гараж»:</strong> грид <code>main.ui.grid</code>, HEX-индикаторы цвета, попап истории ремонтов и <code>CarValidator</code></div>
+            </div>
+            <div class="shot-box">
+                <img src="img/01_manager_duplicate_error.png" alt="Защита от дублирования заказ-нарядов" style="max-height: 290px;">
+                <div class="shot-cap"><strong>Защита от дублей:</strong> <code>DealDuplicateGuard</code> блокирует второй активный заказ-наряд на авто в ремонте</div>
+            </div>
+        </div>
+        <div class="slide-num">7 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 8: REST API, СКЛАД И БП ЗАКУПОК -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Что получилось: REST API, автозакупка и БП снабжения</h2>
+            <p class="slide-subtitle">Внешняя интеграция, ежедневный агент склада (<code>random.org</code>) и согласование заявок</p>
+        </div>
+        <div class="grid-3" style="margin: auto 0; align-items: stretch;">
+            <div class="shot-box">
+                <img src="img/00_all_rest_01_webhooks.png" alt="7 входящих вебхуков REST API" style="max-height: 290px;">
+                <div class="shot-cap"><strong>REST API (7 методов):</strong> <code>car.*</code>, <code>car.deals</code>, <code>dictionaries.get</code> со скоупом <code>otus.autoservice</code></div>
+            </div>
+            <div class="shot-box">
+                <img src="img/00_all_stock_01_sync_report.png" alt="Потоковая синхронизация склада" style="max-height: 290px;">
+                <div class="shot-cap"><strong>Склад и автозакупка:</strong> при остатке <code>0</code> по <code>random.org</code> создаётся заявка и склад пополняется до <code>10 шт.</code></div>
+            </div>
+            <div class="shot-box">
+                <img src="img/03_purchaser_bp_02_reject_required.png" alt="БП согласования закупок" style="max-height: 290px;">
+                <div class="shot-cap"><strong>БП на кастомных активити:</strong> автоподбор закупщика и контроль причины отказа (<code>CommentRequired = 'YR'</code>)</div>
+            </div>
+        </div>
+        <div class="slide-num">8 / 11</div>
+    </section>
+    <!-- СЛАЙД 9: ВЫВОДЫ И РЕФЛЕКСИЯ (ПО ШАБЛОНУ OTUS) -->
+    <section class="slide">
+        <div class="otus-brand otus-brand-dark">oTus</div>
+        <div>
+            <h2 class="slide-title">Выводы и оценка работы над проектом</h2>
+            <p class="slide-subtitle">Итоги реализации, сложность задач и вектор дальнейшего развития</p>
+        </div>
+        <div class="grid-2" style="margin: auto 0; align-items: stretch;">
+            <div class="card-box">
+                <h3>Достижение цели и опыт</h3>
+                <ul class="bullet-list">
+                    <li><strong>Цель достигнута на 100%:</strong> собран переносимый D7-модуль <code>otus.autoservice</code>, разворачиваемый оркестраторами без ручных настроек.</li>
+                    <li><strong>Что далось легко:</strong> проектирование ORM-сущности <code>CarTable</code>, каскадных справочников и D7 AJAX-контроллеров.</li>
+                    <li><strong>С какими вызовами справился:</strong> настройка обязательности причины только при отклонении в <code>ApproveActivity</code> (<code>CommentRequired = 'YR'</code>) и пакетный опрос <code>random.org</code> с курсором и таймаутами.</li>
+                </ul>
+            </div>
+            <div class="card-box">
+                <h3>Метрики проекта и план развития</h3>
+                <ul class="bullet-list">
+                    <li><strong>Затраченное время:</strong> 1 месяц полной проработки архитектуры, тестов и документации.</li>
+                    <li><strong>Оценка полезности:</strong> <span style="color: var(--otus-purple); font-weight: 700; font-size: 20px;">10 из 10</span> — уверенный переход из роли интегратора в разработчика 1С-Битрикс D7.</li>
+                    <li><strong>План развития:</strong> вынести настройки модуля из классической админки (<code>options.php</code>) в современный публичный слайдер Битрикс24, чтобы администратор автосервиса мог управлять параметрами прямо из портала.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-num">9 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 10: ВОПРОСЫ И РЕКОМЕНДАЦИИ -->
+    <section class="slide slide-hero">
+        <div class="otus-brand">o<span style="opacity:.8">T</span>us</div>
+        <div style="margin: auto 0;">
+            <h2 style="font-size: 46px; font-weight: 700; margin: 0 0 28px 0;">Вопросы и рекомендации</h2>
+            <div style="display: flex; gap: 48px; font-size: 22px; margin-bottom: 40px;">
+                <div><strong style="font-size: 28px;">+</strong>&nbsp;&nbsp;если есть вопросы</div>
+                <div><strong style="font-size: 28px;">&minus;</strong>&nbsp;&nbsp;если вопросов нет</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 18px 24px; max-width: 820px; font-size: 16.5px; line-height: 1.7;">
+                <div><strong>Автор:</strong> Санников Евгений Владимирович</div>
+                <div><strong>Контакты:</strong> Telegram <code>t.me/Evgeny1987</code> · E-mail <code>sun_nik_off@mail.ru</code> · MAX <code>+7-917-917-52-05</code></div>
+                <div><strong>Профиль ВК:</strong> <code>vk.ru/id55373430</code> · <strong>Сертификация 1С-Битрикс:</strong> ID <code>56873543-296717</code></div>
+            </div>
+        </div>
+        <div class="slide-num">10 / 11</div>
+    </section>
+
+    <!-- СЛАЙД 11: ФИНАЛЬНЫЙ СЛАЙД (OTUS) -->
+    <section class="slide slide-hero" style="justify-content: center; align-items: center; text-align: center;">
+        <div class="otus-brand">o<span style="opacity:.8">T</span>us</div>
+        <h2 style="font-size: 56px; font-weight: 700; margin: 0 0 16px 0;">Спасибо за внимание!</h2>
+        <p style="font-size: 20px; color: #c7d2fe; margin: 0;">Готов продемонстрировать работу портала и ответить на вопросы</p>
+        <div class="slide-num">11 / 11</div>
+    </section>
+</div>
+
+<script>
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        window.scrollBy({ top: 748, behavior: 'smooth' });
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        window.scrollBy({ top: -748, behavior: 'smooth' });
+    }
+});
+</script>
+</body>
+</html>

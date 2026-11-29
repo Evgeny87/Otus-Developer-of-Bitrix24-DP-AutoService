@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Руководство пользователя — Система «Автосервис (Битрикс24)»</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #f0fdfa;
+            --accent: #2563eb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: #134e4a;
+            color: #ccfbf1;
+            padding: 24px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        .sidebar-title { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+        .sidebar-sub {
+            font-size: 12px;
+            color: #99f6e4;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #115e59;
+        }
+        .nav-list { list-style: none; padding: 0; margin: 0; }
+        .nav-list li { margin-bottom: 6px; }
+        .nav-list a {
+            display: block;
+            padding: 8px 10px;
+            color: #ccfbf1;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13.5px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-list a:hover { background: #115e59; color: #ffffff; }
+        .btn-print {
+            display: block;
+            width: 100%;
+            margin-top: 22px;
+            padding: 10px 14px;
+            background: #0d9488;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-print:hover { background: #0f766e; }
+        .main { margin-left: 280px; flex: 1; padding: 32px 44px; max-width: 1160px; }
+        .doc-header, section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 26px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .doc-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        h1 { margin: 0 0 8px 0; font-size: 26px; color: #0f172a; }
+        .lead { margin: 0; color: var(--muted); font-size: 15px; }
+        h2 {
+            margin: 0 0 16px 0;
+            font-size: 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        h3 { margin: 20px 0 10px 0; font-size: 16px; color: #0f172a; }
+        p { margin: 0 0 12px 0; }
+        ul, ol { margin: 0 0 14px 0; padding-left: 22px; }
+        li { margin-bottom: 7px; }
+        .step-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+        .step-title { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .tip-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+        .tip-title { font-weight: 700; color: #1d4ed8; margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+        figure {
+            margin: 18px 0;
+            padding: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        figure img { display: block; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid #cbd5e1; }
+        figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        @media (max-width: 960px) {
+            .sidebar { position: static; width: 100%; }
+            .layout { flex-direction: column; }
+            .main { margin-left: 0; padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        @page { size: A4 portrait; margin: 14mm 15mm; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .sidebar { display: none !important; }
+            .main { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            body { background: #ffffff !important; font-size: 11.5pt; }
+            .doc-header {
+                min-height: 255mm;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                border: 2px solid #0f766e;
+                box-shadow: none;
+                break-after: page;
+                page-break-after: always;
+            }
+            section { border: 1px solid #cbd5e1; box-shadow: none; break-before: page; page-break-before: always; }
+            figure, tr { break-inside: avoid; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">Руководство пользователя</div>
+        <div class="sidebar-sub">Инструкции по ролям · Битрикс24</div>
+        <ul class="nav-list">
+            <li><a href="#role-intro">1. Вход и структура отделов</a></li>
+            <li><a href="#role-director">2. Директор автосервиса</a></li>
+            <li><a href="#role-manager">3. Менеджер-приёмщик</a></li>
+            <li><a href="#role-mechanic">4. Механик ремзоны</a></li>
+            <li><a href="#role-purchaser">5. Специалист по закупкам</a></li>
+            <li><a href="#role-accountant">6. Бухгалтер</a></li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <header class="doc-header">
+            <span class="doc-badge">Руководство сотрудника</span>
+            <h1>Инструкция по работе в CRM «Автосервис»</h1>
+            <p class="lead">
+                Пошаговые инструкции с иллюстрациями для всех ролей автосервиса: от приёмки автомобиля и ведения
+                «Гаража клиента» до ремонта в цехе, заказа запчастей на склад и финансового контроля.
+            </p>
+        </header>
+        <section id="role-intro">
+            <h2>1. Вход в систему и структура отделов</h2>
+            <p>
+                Работа сотрудников ведётся в едином корпоративном портале Битрикс24. Каждый сотрудник автосервиса входит под
+                своей персональной учётной записью и видит только те разделы CRM, которые необходимы для его должностных обязанностей.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Должность / Роль</th>
+                        <th>Отдел</th>
+                        <th>Тестовый логин</th>
+                        <th>Основные задачи в портале</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Директор автосервиса</strong></td>
+                        <td>Руководство</td>
+                        <td><code>director_otus</code></td>
+                        <td>Контроль всех заказ-нарядов на канбане, аналитика и согласование закупок.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Менеджер-приёмщик</strong></td>
+                        <td>Отдел продаж</td>
+                        <td><code>manager1_otus</code></td>
+                        <td>Ведение клиентской базы и «Гаража», оформление заказ-нарядов, подача заявок на запчасти.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Механик</strong></td>
+                        <td>Ремзона</td>
+                        <td><code>mechanic1_otus</code></td>
+                        <td>Выполнение ремонта по назначенным заказ-нарядам, смена стадий ремонта.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закупщик</strong></td>
+                        <td>Отдел закупок</td>
+                        <td><code>purchaser1_otus</code></td>
+                        <td>Обработка ручных заявок на закупку (утверждение или отказ с причиной), контроль автозакупок.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Бухгалтер</strong></td>
+                        <td>Бухгалтерия</td>
+                        <td><code>accountant_otus</code></td>
+                        <td>Сквозной просмотр всех заказ-нарядов и заявок на закупку для финансовой сверки.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <figure>
+                <img src="img/00_all_org_01_tree.png" alt="Структура отделов автосервиса">
+                <figcaption><strong>Рис. 1.</strong> Организационная структура портала: подразделение «Автосервис» и 4 профильных отдела.</figcaption>
+            </figure>
+        </section>
+
+        <section id="role-director">
+            <h2>2. Директор автосервиса (контроль загрузки цеха)</h2>
+            <p>
+                Руководитель автосервиса (<strong>Сергей Директоров</strong>) получает полную картину работы сервисного центра в реальном
+                времени без необходимости запрашивать отчёты у мастеров вручную.
+            </p>
+            <div class="step-box">
+                <div class="step-title">Как контролировать текущие ремонты:</div>
+                <ol style="margin-bottom: 0;">
+                    <li>Откройте в левом меню раздел <strong>CRM → Сделки</strong> и выберите направление <strong>«Сервисное обслуживание»</strong> (режим <strong>Канбан</strong>).</li>
+                    <li>Оцените распределение машин по 6 этапам: <strong>Приемка → Диагностика → Ожидание запчастей → Ремонт → Проверка → Завершено</strong>.</li>
+                    <li>Прямо на карточках канбана отображаются марка, модель, госномер автомобиля, владелец и ответственный механик.</li>
+                </ol>
+            </div>
+            <figure>
+                <img src="img/04_director_funnel.png" alt="Канбан-доска под Директором">
+                <figcaption><strong>Рис. 2.</strong> Общий обзор воронки «Сервисное обслуживание» в кабинете Директора.</figcaption>
+            </figure>
+        </section>
+        <section id="role-manager">
+            <h2>3. Менеджер-приёмщик (клиенты, «Гараж», заказ-наряды и заявки)</h2>
+            <p>
+                Менеджер-приёмщик (<strong>Алексей Менеджеров</strong>) ведёт клиентскую базу, регистрирует автомобили клиентов
+                во вкладке <strong>«Гараж»</strong>, оформляет заказ-наряды и формирует заявки на недостающие запчасти.
+            </p>
+            <figure>
+                <img src="img/01_manager_deals.png" alt="Канбан сделок под Менеджером">
+                <figcaption><strong>Рис. 3.</strong> Рабочая доска Менеджера: видны все заказы цеха и доступны кнопки создания новых сделок.</figcaption>
+            </figure>
+
+            <h3>Шаг 3.1. Ведение автопарка клиента во вкладке «Гараж»</h3>
+            <div class="step-box">
+                <div class="step-title">Как добавить автомобиль и посмотреть историю ремонтов:</div>
+                <ol style="margin-bottom: 0;">
+                    <li>Откройте карточку клиента в разделе <strong>CRM → Контакты</strong> и перейдите на вкладку <strong>«Гараж»</strong>.</li>
+                    <li>Нажмите кнопку <strong>«+ ДОБАВИТЬ АВТОМОБИЛЬ»</strong>, выберите марку, модель, цвет кузова, год выпуска, пробег, госномер и VIN-номер.</li>
+                    <li>Чтобы просмотреть все прошлые визиты машины в сервис, кликните по нужной строке автомобиля в таблице — откроется окно с характеристиками, текущим статусом (например, <em>«В ремонте»</em>) и списком всех заказ-нарядов.</li>
+                </ol>
+            </div>
+            <div class="grid-2">
+                <figure>
+                    <img src="img/01_manager_garage_tab.png" alt="Вкладка Гараж в карточке контакта">
+                    <figcaption><strong>Рис. 4.</strong> Список автомобилей клиента во вкладке «Гараж» с цветными метками кузова и основными параметрами.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/01_manager_car_history.png" alt="Окно истории ремонтов автомобиля">
+                    <figcaption><strong>Рис. 5.</strong> Модальное окно карточки авто с историей всех обращений, суммами и использованными запчастями.</figcaption>
+                </figure>
+            </div>
+
+            <h3>Шаг 3.2. Оформление заказ-наряда и защита от дублирования</h3>
+            <p>
+                При создании новой сделки в воронке <strong>«Сервисное обслуживание»</strong> обязательно укажите автомобиль клиента
+                в поле <strong>«Автомобиль клиента (Гараж)»</strong> и назначьте ответственного механика. Если выбранный автомобиль
+                уже находится в работе по незакрытому заказ-наряду, система автоматически заблокирует создание дубля и подскажет
+                номер активной сделки.
+            </p>
+            <figure>
+                <img src="img/01_manager_duplicate_error.png" alt="Предупреждение о дублирующем заказ-наряде">
+                <figcaption><strong>Рис. 6.</strong> Защита от двойного оформления: система предупреждает, что автомобиль уже находится в ремонте по заказ-наряду <code>#56</code>.</figcaption>
+            </figure>
+
+            <h3>Шаг 3.3. Подача ручной заявки на закупку запчастей</h3>
+            <div class="step-box">
+                <div class="step-title">Как заказать отсутствующие детали в отдел снабжения:</div>
+                <ol style="margin-bottom: 0;">
+                    <li>Перейдите в раздел <strong>CRM → Заявки на закупку</strong> и нажмите <strong>«Создать»</strong>.</li>
+                    <li>Откройте вкладку <strong>«Товары»</strong>, подберите из каталога нужные запчасти (2–3 или более позиций), укажите количество и сохраните заявку — система автоматически назначит свободного закупщика.</li>
+                </ol>
+            </div>
+            <figure>
+                <img src="img/01_manager_bp_01_create.png" alt="Оформление заявки на закупку Менеджером">
+                <figcaption><strong>Рис. 7.</strong> Заполнение списка требуемых запчастей на вкладке «Товары» при создании заявки на закупку.</figcaption>
+            </figure>
+        </section>
+        <section id="role-mechanic">
+            <h2>4. Механик ремзоны (работа с назначенными заказ-нарядами)</h2>
+            <p>
+                Механик (<strong>Иван Механиков</strong> и мастера ремзоны) видит на канбан-доске строго те автомобили,
+                которые закреплены за ним. Создание или удаление сделок для механика заблокировано.
+            </p>
+            <div class="step-box">
+                <div class="step-title">Порядок работы мастера в цехе:</div>
+                <ol style="margin-bottom: 0;">
+                    <li>Откройте раздел <strong>CRM → Сделки</strong> — на экране отображаются только ваши текущие заказ-наряды с указанием марки, модели и госномера автомобиля.</li>
+                    <li>По мере выполнения работ перетаскивайте карточку по этапам: <strong>Приемка → Диагностика → Ожидание запчастей → Ремонт → Проверка</strong>.</li>
+                    <li>Если для ремонта требуются запчасти со склада, оформите заявку в разделе <strong>CRM → Заявки на закупку</strong>.</li>
+                </ol>
+            </div>
+            <figure>
+                <img src="img/02_mechanic_deals.png" alt="Рабочий экран Механика в CRM">
+                <figcaption><strong>Рис. 8.</strong> Интерфейс Механика: отображаются только назначенные ему заказ-наряды, кнопка «+ Создать» заблокирована.</figcaption>
+            </figure>
+        </section>
+
+        <section id="role-purchaser">
+            <h2>5. Специалист по закупкам (обработка ручных заявок и автозакупка)</h2>
+            <p>
+                Сотрудник отдела закупок (<strong>Дмитрий Закупщиков</strong>, руководитель <strong>Виктор Снабженцев</strong>)
+                работает в выделенном разделе <strong>CRM → Заявки на закупку</strong> (база клиентов и сделки сервиса для него скрыты).
+            </p>
+            <div class="step-box">
+                <div class="step-title">Как обработать входящую заявку на закупку:</div>
+                <ol style="margin-bottom: 0;">
+                    <li>При поступлении новой заявки от механика или менеджера откройте задание в разделе <strong>Автоматизация → Бизнес-процессы</strong> (или перейдите по уведомлению в колокольчике).</li>
+                    <li>Проверьте перечень запчастей на вкладке <strong>«Товары»</strong>. Нажмите <strong>«УТВЕРДИТЬ ЗАКУПКУ»</strong> — заявка перейдёт в стадию <strong>«Выполнено»</strong>, а остатки на складе увеличатся автоматически.</li>
+                    <li>Если поставку выполнить невозможно, обязательно заполните поле <strong>«Причина отказа»</strong> и нажмите <strong>«ОТКЛОНИТЬ»</strong> — инициатор получит уведомление с указанной причиной.</li>
+                </ol>
+            </div>
+            <div class="grid-2">
+                <figure>
+                    <img src="img/03_purchaser_bp_02_reject_required.png" alt="Обязательное поле причины отказа">
+                    <figcaption><strong>Рис. 9.</strong> Контроль заполнения причины отказа при отклонении заявки закупщиком.</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/03_purchaser_bp_03_result_list.png" alt="Реестр заявок на закупку">
+                    <figcaption><strong>Рис. 10.</strong> Реестр заявок: обработанные ручные заявки (<code>Выполнено</code> / <code>Отклонено</code>) и автоматические пополнения склада.</figcaption>
+                </figure>
+            </div>
+            <div class="tip-box">
+                <div class="tip-title">Автоматическое пополнение склада при нулевом остатке</div>
+                Каждое утро в 07:00 система автоматически проверяет складские остатки. Если остаток по какой-либо детали равен <strong>0</strong>,
+                система сама оформляет и закрывает заявку на <strong>10 единиц</strong> и присылает уведомление в колокольчик.
+            </div>
+            <figure>
+                <img src="img/03_purchaser_auto_02_notify.png" alt="Уведомления об автозакупке у Закупщика">
+                <figcaption><strong>Рис. 11.</strong> Уведомления в центре сообщений Закупщика об автоматическом пополнении закончившихся позиций на 10 единиц.</figcaption>
+            </figure>
+        </section>
+
+        <section id="role-accountant">
+            <h2>6. Бухгалтер (финансовый контроль и сверка)</h2>
+            <p>
+                Бухгалтер (<strong>Ольга Бухгалтерова</strong>) имеет права сквозного просмотра всех заказ-нарядов сервиса и всех
+                заявок на закупку запчастей без возможности случайного изменения или удаления данных (кнопка <strong>«+ Создать»</strong> заблокирована).
+            </p>
+            <figure>
+                <img src="img/05_accountant_deals.png" alt="Экран Бухгалтера в воронке сделок">
+                <figcaption><strong>Рис. 12.</strong> Интерфейс Бухгалтера: полный обзор сумм и стадий всех заказ-нарядов в режиме «Только чтение».</figcaption>
+            </figure>
+        </section>
+    </main>
+</div>
+</body>
+</html>
