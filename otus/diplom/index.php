@@ -326,9 +326,9 @@ function buildFileViewUrl(string $relativePath): string
                             <li class="list-group-item px-0">
                                 <span class="badge bg-success me-2">Справочники</span>
                                 Инфоблоки словарей:
-                                <a href="/bitrix/admin/iblock_element_admin.php?IBLOCK_ID=<?= $brandsIblockId ?>&type=otus_autoservice_dicts&lang=ru" target="_blank">Марки (ID=<?= $brandsIblockId ?>)</a>,
-                                <a href="/bitrix/admin/iblock_element_admin.php?IBLOCK_ID=<?= $modelsIblockId ?>&type=otus_autoservice_dicts&lang=ru" target="_blank">Модели (ID=<?= $modelsIblockId ?>)</a>,
-                                <a href="/bitrix/admin/iblock_element_admin.php?IBLOCK_ID=<?= $colorsIblockId ?>&type=otus_autoservice_dicts&lang=ru" target="_blank">Цвета (ID=<?= $colorsIblockId ?>)</a>
+                                <a href="/bitrix/admin/iblock_list_admin.php?IBLOCK_ID=<?= $brandsIblockId ?>&type=lists&lang=ru&find_section_section=0&SECTION_ID=0&apply_filter=Y" target="_blank">Марки (ID=<?= $brandsIblockId ?>)</a>,
+                                <a href="/bitrix/admin/iblock_list_admin.php?IBLOCK_ID=<?= $modelsIblockId ?>&type=lists&lang=ru&find_section_section=0&SECTION_ID=0&apply_filter=Y" target="_blank">Модели (ID=<?= $modelsIblockId ?>)</a>,
+                                <a href="/bitrix/admin/iblock_list_admin.php?IBLOCK_ID=<?= $colorsIblockId ?>&type=lists&lang=ru&find_section_section=0&SECTION_ID=0&apply_filter=Y" target="_blank">Цвета (ID=<?= $colorsIblockId ?>)</a>
                             </li>
                         <?php endif; ?>
                     </ul>
